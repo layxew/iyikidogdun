@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Cümleler */
+#text-sequence {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ea80b0;
+    text-shadow: 0 0 12px rgba(234, 128, 176, 0.8);
+    text-align: center;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+#text-sequence.show {
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Sabit Kalp Düzeni */
+#ui {
+    position: relative;
+    width: 0;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#ui .love_horizontal {
+    position: absolute;
+    transform: translate(var(--x), var(--y));
+}
+
+#ui .love_word {
+    color: #ea80b0;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 0 0 8px #fff, 0 0 15px #ea80b0;
+    white-space: nowrap;
+    animation: pulse 3s infinite ease-in-out;
+    animation-delay: calc(var(--i) * -100ms);
+}
+
+/* Yazıların kalp hattı üzerindeki ışıma ve hafif hareket efekti */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
